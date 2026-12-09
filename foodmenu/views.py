@@ -14,7 +14,6 @@ def add_food(request):
         category_id = request.POST['category']
         price = request.POST['price']
         image = request.FILES['image']
-        is_available = request.POST['is_available'] == 'on'
 
         category = Category.objects.get(id=category_id)
 
@@ -23,7 +22,6 @@ def add_food(request):
             category=category,
             price=price,
             image=image,
-            is_available=is_available
         )
 
         return redirect('add_food')
@@ -31,3 +29,8 @@ def add_food(request):
     return render(request, 'addFood.html', {
         'categories': categories
     })
+
+def food_list(request):
+    foods=Food.objects.all()
+    
+    return render(request,"foodList.html",{"foods":foods})

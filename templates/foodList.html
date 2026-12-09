@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food List</title>
+</head>
+<body>
+
+    <h1>Our Food Menu</h1>
+
+    {% for food in foods %}
+        <div>
+            <h2>{{ food.name }}</h2>
+
+            <p>Category: {{ food.category }}</p>
+
+            <p>Price: ₹{{ food.price }}</p>
+
+            {% if food.image %}
+                <img src="{{ food.image.url }}" width="150">
+            {% endif %}
+
+            {% if food.is_available %}
+                <p>Available</p>
+            {% else %}
+                <p>Unavailable</p>
+            {% endif %}
+        </div>
+        <hr>
+    {% empty %}
+        <p>No food items added yet.</p>
+    {% endfor %}
+
+</body>
+</html>
