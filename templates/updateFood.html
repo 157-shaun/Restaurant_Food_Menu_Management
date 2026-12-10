@@ -1,77 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Food</title>
-</head>
+{% extends 'base.html' %}
 
-<body>
+{% block title %}Update Food{% endblock %}
 
-    <h1>Add New Food</h1>
+{% block content %}
 
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
+<h1>{% if food %}Update Food{% else %}Add New Food{% endif %}</h1>
 
-        <div>
-            <label for="name">Food Name:</label>
-            <input type="text" name="name" value="{{ food.name|default:'' }}" required>
-        </div>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
 
-        <br>
+    <div>
+        <label for="name">Food Name:</label>
+        <input type="text" id="name" name="name"
+               value="{{ food.name|default:'' }}" required>
+    </div>
 
-        <div>
-            <label for="category">Category:</label>
-            <select name="category" required>
-                {% for category in categories %}
-                <option value="{{ category.id }}" {% if food.category_id == category.id %}selected{% endif %}>
+    <br>
+
+    <div>
+        <label for="category">Category:</label>
+        <select id="category" name="category" required>
+            {% for category in categories %}
+                <option value="{{ category.id }}"
+                    {% if food.category_id == category.id %}selected{% endif %}>
                     {{ category.category }}
                 </option>
-                {% endfor %}
-            </select>
-        </div>
+            {% endfor %}
+        </select>
+    </div>
 
-        <br>
+    <br>
 
-        <div>
-            <label for="price">Price:</label>
-            <input type="number" id="price" name="price" step="0.01" min="0" value="{{ food.price|default:'' }}"
-                required>
-        </div>
+    <div>
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price"
+               step="0.01" min="0"
+               value="{{ food.price|default:'' }}" required>
+    </div>
 
-        <br>
+    <br>
 
-        <div>
-            <label for="image">Food Image:</label>
+    <div>
+        <label for="image">Food Image:</label>
 
-            {% if food.image %}
+        {% if food.image %}
             <br>
             <img src="{{ food.image.url }}" width="150" alt="{{ food.name }}">
             <br>
-            {% endif %}
-
-            <input type="file" id="image" name="image" accept="image/*">
-        </div>
-
-        <br>
-
-        <div>
-            <label for="is_available">Available:</label>
-            <input type="checkbox" id="is_available" name="is_available" {% if food.is_available or not food %}checked
-                {%endif %}>
-        </div>
-
-        <br>
-
-        {% if food %}
-        <button type="submit">Update Food</button>
-        {% else %}
-        <button type="submit">Add Food</button>
         {% endif %}
 
-    </form>
+        <input type="file" id="image" name="image" accept="image/*">
+    </div>
 
-</body>
+    <br>
 
-</html>
+    <div>
+        <label for="is_available">Available:</label>
+        <input type="checkbox" id="is_available" name="is_available"
+            {% if food.is_available or not food %}checked{% endif %}>
+    </div>
+
+    <br>
+
+    {% if food %}
+        <button type="submit">Update Food</button>
+    {% else %}
+        <button type="submit">Add Food</button>
+    {% endif %}
+
+</form>
+
+{% endblock %}
