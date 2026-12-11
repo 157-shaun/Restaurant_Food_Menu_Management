@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}FoodMenu | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <span class="hero-label">WELCOME TO FOODMENU</span>
+
+        <h1>
+            Discover Your Next
+            <span>Favourite Food</span>
+        </h1>
+
+        <p>
+            Explore delicious dishes, discover new flavours
+            and enjoy your favourite meals.
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="btn" href="{% url 'food_list' %}">
+                Explore Food
+            </a>
+
+            <a class="btn btn-secondary"
+               href="{% url 'add_food' %}">
+                Add Food
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
