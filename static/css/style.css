@@ -1,0 +1,720 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #202938;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =====================================
+   2. NAVBAR
+===================================== */
+
+.navbar {
+    display: block;
+    width: 100%;
+    background-color: #151e2d;
+    padding: 18px 6%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: #ff7043;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #e8edf5;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff7043;
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+.nav-links button {
+    background-color: #ff7043;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.nav-links button:hover {
+    background-color: #ed5c30;
+}
+
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
+.hero {
+    background: linear-gradient(120deg, #17202a, #34495e);
+    color: white;
+    padding: 95px 20px 100px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #ff936f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ff7043;
+}
+
+.hero p {
+    color: #d0d8e3;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   4. BUTTONS
+===================================== */
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-actions .btn,
+.form-actions .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    background-color: #ff7043;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-actions .btn:hover,
+.form-actions .btn:hover {
+    background-color: #ed5c30;
+    transform: translateY(-2px);
+}
+
+.hero-actions .btn-secondary {
+    background-color: transparent;
+    border: 1px solid white;
+}
+
+.hero-actions .btn-secondary:hover {
+    background-color: white;
+    color: #17202a;
+}
+
+
+/* =====================================
+   5. SEARCH BAR
+===================================== */
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 30px auto 0;
+    background-color: white;
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.search-box button {
+    padding: 13px 25px;
+    background-color: #ff7043;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: #ed5c30;
+}
+
+
+/* =====================================
+   6. MENU SECTION
+===================================== */
+
+.menu-section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #202938;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #788394;
+    font-size: 15px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.page-section {
+    padding: 45px 0;
+}
+
+.menu-title {
+    font-size: 30px;
+    color: #172033;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   7. CATEGORY FILTERS
+===================================== */
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.category-list a {
+    padding: 10px 22px;
+    background-color: white;
+    border: 1px solid #e4e7ed;
+    border-radius: 30px;
+    color: #414c5c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.category-list a:hover,
+.category-list a.active {
+    background-color: #ff7043;
+    color: white;
+    border-color: #ff7043;
+}
+
+
+/* =====================================
+   8. BOOTSTRAP FOOD CARDS
+===================================== */
+
+.food-card-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    color: #202938;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.food-price {
+    color: #ff7043;
+    font-weight: 800;
+}
+
+.no-image {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eeeeee;
+    color: #777777;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   9. FOOD AVAILABILITY
+===================================== */
+
+.available {
+    color: #16834a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.not-available,
+.unavailable {
+    color: #d93025;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   10. FOOD ACTION BUTTONS
+===================================== */
+
+.food-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.food-actions form {
+    margin: 0;
+}
+
+.food-actions a,
+.food-actions button {
+    display: inline-block;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.update-btn {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+}
+
+.delete-btn {
+    background-color: #fde8e7;
+    color: #d93025;
+}
+
+.update-btn:hover,
+.delete-btn:hover {
+    opacity: 0.75;
+}
+
+
+/* =====================================
+   11. FILTER SIDEBAR
+===================================== */
+
+.filter-sidebar {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    padding: 25px;
+    position: sticky;
+    top: 100px;
+}
+
+.filter-sidebar h4 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #202938;
+}
+
+.filter-sidebar h5 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #202938;
+}
+
+.filter-sidebar hr {
+    margin: 20px 0;
+    border-color: #ddd;
+}
+
+.filter-sidebar .form-check {
+    margin-bottom: 10px;
+}
+
+.filter-sidebar .form-check-input {
+    cursor: pointer;
+    accent-color: #ff7043;
+}
+
+.filter-sidebar .form-check-input:checked {
+    background-color: #ff7043;
+    border-color: #ff7043;
+}
+
+.filter-sidebar .form-check-label {
+    color: #414c5c;
+    cursor: pointer;
+}
+
+.filter-sidebar .form-control {
+    font-size: 14px;
+    padding: 10px;
+}
+
+.filter-sidebar button,
+.filter-sidebar a {
+    font-weight: 600;
+    padding: 10px;
+}
+
+
+/* =====================================
+   12. FORM CONTAINER
+===================================== */
+
+.form-card {
+    background-color: white;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(25, 35, 50, 0.08);
+}
+
+.form-card h1 {
+    color: #202938;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.form-card > p {
+    color: #788394;
+    margin-bottom: 28px;
+}
+
+
+/* =====================================
+   13. FORM INPUTS
+===================================== */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group > label:not(.availability-option) {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #303b4b;
+}
+
+.form-group input:not([type="radio"]),
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce1e8;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+    color: #202938;
+    transition: 0.3s;
+}
+
+.form-group input:not([type="radio"]):focus,
+.form-group select:focus {
+    border-color: #ff7043;
+    box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.12);
+}
+
+.form-group input[type="file"] {
+    background-color: #f8f9fc;
+    cursor: pointer;
+}
+
+.current-image-label {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.current-food-image {
+    display: block;
+    max-width: 120px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   14. AVAILABILITY RADIO OPTIONS
+===================================== */
+
+.form-group.availability-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.form-group.availability-group > .availability-label {
+    display: inline-block;
+    margin: 0;
+    white-space: nowrap;
+    font-weight: 700;
+    color: #202938;
+}
+
+.availability-options {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.form-group .availability-option {
+    display: inline-flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 7px;
+    margin: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group .availability-option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #20a464;
+    cursor: pointer;
+}
+
+.available-text {
+    color: #16834a;
+}
+
+.unavailable-text {
+    color: #d93025;
+}
+
+
+/* =====================================
+   15. FORM SUBMIT BUTTON
+===================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.form-actions .btn {
+    width: auto;
+    min-width: 150px;
+    padding: 12px 28px;
+}
+
+
+/* =====================================
+   16. ERROR MESSAGES
+===================================== */
+
+.error-message {
+    color: #d93025;
+    background-color: #fde8e7;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+
+/* =====================================
+   17. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 991px) {
+
+    .filter-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .navbar {
+        padding: 18px 4%;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar-inner {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 70px 18px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .menu-section {
+        padding: 45px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .form-card {
+        padding: 24px;
+    }
+
+    .form-group.availability-group {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .availability-options {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .food-card-image {
+        height: 200px;
+    }
+}
