@@ -1,11 +1,15 @@
 from django.shortcuts import render
+from accounts.decorators import superuser_required
 
 
 # Create your views here.
 from django.shortcuts import render, redirect
 from .models import Food, Category
 
+def home(request):
+    return render(request,"index.html")
 
+@superuser_required
 def add_food(request):
 
     categories = Category.objects.all()
@@ -32,10 +36,42 @@ def add_food(request):
     })
 
 def food_list(request):
-    foods=Food.objects.all()
-    
-    return render(request,"foodList.html",{"foods":foods})
+    foods = Food.objects.all()
+    categories = Category.objects.all()
 
+    # Category filter
+    category = request.GET.get('category')
+    if category:
+        foods = foods.filter(category_id=category)
+
+    # Price filter
+    min_price = request.GET.get('min_price')
+    max_price = request.GET.get('max_price')
+
+    if min_price:
+        foods = foods.filter(price__gte=min_price)
+
+    if max_price:
+        foods = foods.filter(price__lte=max_price)
+
+    # Availability filter
+    availability = request.GET.get('availability')
+
+    if availability == 'available':
+        foods = foods.filter(is_available=True)
+    elif availability == 'unavailable':
+        foods = foods.filter(is_available=False)
+
+    return render(request, "foodList.html", {
+        "foods": foods,
+        "categories": categories,
+        "selected_category": category or '',
+        "min_price": min_price or '',
+        "max_price": max_price or '',
+        "availability": availability or '',
+    })
+
+@superuser_required
 def update_food(request,food_id):
     food=Food.objects.get(id=food_id)
     categories=Category.objects.all()
@@ -61,10 +97,15 @@ def update_food(request,food_id):
         return redirect("food_list")
     return render(request,"updateFood.html",{"food":food,"categories":categories})
 
+@superuser_required
 def delete_food(request, food_id):
     if request.method == "POST":
         food = Food.objects.get(id=food_id)
+
+        if food.image:
+            food.image.delete(save=False)
+
         food.delete()
 
-    return redirect('food_list')
+    return redirect("food_list")
     

@@ -1,62 +1,166 @@
 
 {% extends 'base.html' %}
 
-{% block title %}Add Food{% endblock %}
+{% block title %}Add Food | FoodMenu{% endblock %}
 
 {% block content %}
 
-<h1>Add New Food</h1>
+<main class="container page-section">
 
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
+    <div class="form-card">
 
-    <div>
-        <label for="name">Food Name:</label>
-        <input type="text" id="name" name="name" maxlength="100" required>
+        <h1>{% if food %}Update Food{% else %}Add New Food{% endif %}</h1>
+
+        <p>Manage your delicious food items.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <!-- Food Name -->
+            <div class="form-group">
+
+                <label for="name">Food Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter food name"
+                    value="{{ food.name|default:'' }}"
+                    required
+                >
+
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+
+                <label for="category">Category</label>
+
+                <select name="category" id="category" required>
+
+                    <option value="">Select Category</option>
+
+                    {% for category in categories %}
+
+                        <option
+                            value="{{ category.id }}"
+                            {% if food.category.id == category.id %}selected{% endif %}
+                        >
+                            {{ category }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Price -->
+            <div class="form-group">
+
+                <label for="price">Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    step="0.01"
+                    min="0"
+                    placeholder="Enter food price"
+                    value="{{ food.price|default:'' }}"
+                    required
+                >
+
+            </div>
+
+            <!-- Food Image -->
+            <div class="form-group">
+
+                <label for="image">Food Image</label>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/*"
+                >
+
+                {% if food.image %}
+
+                    <p class="current-image-label">Current Image</p>
+
+                    <img
+                        src="{{ food.image.url }}"
+                        width="120"
+                        alt="{{ food.name }}"
+                        class="current-food-image"
+                    >
+
+                {% endif %}
+
+            </div>
+
+            <!-- Food Availability -->
+            <div class="form-group availability-group">
+
+                <label class="availability-label">
+                    Food Availability
+                </label>
+
+                <div class="availability-options">
+
+                    <label class="availability-option">
+
+                        <input
+                            type="radio"
+                            name="is_available"
+                            value="True"
+                            {% if food.is_available or not food %}checked{% endif %}
+                            required
+                        >
+
+                        <span class="available-text">Available</span>
+
+                    </label>
+
+                    <label class="availability-option">
+
+                        <input
+                            type="radio"
+                            name="is_available"
+                            value="False"
+                            {% if food and not food.is_available %}checked{% endif %}
+                        >
+
+                        <span class="unavailable-text">Not Available</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+
+                <button type="submit" class="btn">
+
+                    {% if food %}
+                        Update Food
+                    {% else %}
+                        Add Food
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
-    <br>
-
-    <div>
-        <label for="category">Category:</label>
-        <select id="category" name="category" required>
-            <option value="">Select Category</option>
-
-            {% for category in categories %}
-                <option value="{{ category.id }}">
-                    {{ category.category }}
-                </option>
-            {% endfor %}
-        </select>
-    </div>
-
-    <br>
-
-    <div>
-        <label for="price">Price:</label>
-        <input type="number" id="price" name="price"
-               step="0.01" min="0" required>
-    </div>
-
-    <br>
-
-    <div>
-        <label for="image">Food Image:</label>
-        <input type="file" id="image" name="image" accept="image/*">
-    </div>
-
-    <br>
-
-    <div>
-        <label for="is_available">Available:</label>
-        <input type="checkbox" id="is_available"
-               name="is_available" checked>
-    </div>
-
-    <br>
-
-    <button type="submit">Add Food</button>
-
-</form>
+</main>
 
 {% endblock %}
