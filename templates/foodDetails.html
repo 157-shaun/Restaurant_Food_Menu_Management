@@ -1,0 +1,170 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ food.name }} | FoodMenu{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row g-4 align-items-center">
+
+        <!-- Food Image -->
+        <div class="col-md-6">
+
+            {% if food.image %}
+
+                <img
+                    src="{{ food.image.url }}"
+                    alt="{{ food.name }}"
+                    class="img-fluid rounded shadow"
+                >
+
+            {% else %}
+
+                <div class="no-image rounded">
+                    No Image Available
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Food Information -->
+        <div class="col-md-6">
+
+            <h2 class="fw-bold">{{ food.name }}</h2>
+
+            <p class="text-muted">
+                Category: {{ food.category }}
+            </p>
+
+            <!-- Total Price -->
+            <h3 class="food-price mb-4">
+                ₹<span id="totalPrice">{{ food.price|floatformat:2 }}</span>
+            </h3>
+
+            {% if food.is_available %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <!-- Quantity -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            Quantity
+                        </label>
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <!-- Decrease Quantity -->
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="changeQuantity(-1)"
+                            >
+                                −
+                            </button>
+
+                            <!-- Quantity Input -->
+                            <input
+                                type="number"
+                                name="quantity"
+                                id="quantity"
+                                value="1"
+                                min="1"
+                                class="form-control text-center"
+                                style="width: 80px;"
+                                readonly
+                            >
+
+                            <!-- Increase Quantity -->
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="changeQuantity(1)"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Add to Cart -->
+                    <button
+                        type="submit"
+                        formaction="{% url 'add_to_cart' food.id %}"
+                        class="btn btn-success me-2"
+                    >
+                        Add to Cart
+                    </button>
+
+
+                    <!-- Buy Now -->
+                    <button
+                        type="submit"
+                        formaction="{% url 'buy_now' food.id %}"
+                        class="btn btn-primary"
+                    >
+                        Buy Now
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p class="text-danger fw-bold">
+                    This food is currently unavailable.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Quantity and Price Calculation -->
+<script>
+
+    // Original price of one food item
+    const price = parseFloat("{{ food.price }}");
+
+    function changeQuantity(amount) {
+
+        const quantityInput = document.getElementById('quantity');
+
+        const totalPrice = document.getElementById('totalPrice');
+
+        // Get current quantity
+        let quantity = parseInt(quantityInput.value);
+
+        // Increase or decrease quantity
+        quantity += amount;
+
+        // Quantity should not go below 1
+        if (quantity < 1) {
+            quantity = 1;
+        }
+
+        // Update quantity input
+        quantityInput.value = quantity;
+
+        // Calculate total price
+        let total = price * quantity;
+
+        // Update displayed price
+        totalPrice.textContent = total.toFixed(2);
+
+    }
+
+</script>
+
+{% endblock %}

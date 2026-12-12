@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -57,9 +58,9 @@ def signIn(request):
             auth.login(request, user)
 
             if user.is_superuser:
-                return redirect("food_list")  # Admin
+                return redirect("index")  # Admin
             else:
-                return redirect("food_list")  # Normal user
+                return redirect("index")  # Normal user
 
         return render(request, "signIn.html", {
             "error": "Invalid username or password"
@@ -67,6 +68,7 @@ def signIn(request):
 
     return render(request, "signIn.html")
 
+@login_required(login_url="login")
 def logout(request):
     if request.method == "POST":
         auth.logout(request)

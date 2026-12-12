@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Customer Reviews | FoodMenu{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="admin-review-header">
+        <h1>Customer Reviews</h1>
+        <p>View and manage reviews submitted by your customers.</p>
+    </div>
+
+    {% for review in reviews %}
+
+        <div class="admin-review-card">
+
+            <div class="admin-review-details">
+
+                <h5>{{ review.food.name }}</h5>
+
+                <p class="admin-review-user">
+                    <i class="bi bi-person-circle"></i>
+                    Reviewed by <strong>{{ review.user.username }}</strong>
+                </p>
+
+                <p class="admin-review-description">
+                    {{ review.description }}
+                </p>
+
+                <small class="admin-review-date">
+                    <i class="bi bi-calendar3"></i>
+                    {{ review.created_at|date:"d M Y" }}
+                </small>
+
+            </div>
+
+            <form method="POST"
+                  action="{% url 'delete_review' review.id %}"
+                  onsubmit="return confirm('Are you sure you want to delete this review?');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="admin-review-delete">
+                    <i class="bi bi-trash"></i>
+                    Delete Review
+                </button>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <div class="no-reviews-container">
+
+            <div class="no-reviews-content">
+
+                <h2>No Customer Reviews Added Yet</h2>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -183,7 +183,7 @@ body {
 
 
 /* =====================================
-   5. SEARCH BAR
+   5. HOME PAGE SEARCH BAR
 ===================================== */
 
 .search-box {
@@ -718,3 +718,427 @@ body {
         height: 200px;
     }
 }
+
+
+/* =====================================
+   18. FOOD MENU SEARCH BAR
+===================================== */
+
+.food-search {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    border: 1px solid #dce1e8;
+    border-radius: 10px;
+    padding: 0 16px;
+    transition: 0.3s ease;
+}
+
+.search-input-wrapper:focus-within {
+    border-color: #ff7043;
+    box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.12);
+}
+
+.search-input-wrapper i {
+    color: #8993a2;
+    font-size: 18px;
+    margin-right: 12px;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #202938;
+}
+
+.search-input-wrapper input::placeholder {
+    color: #9aa2ad;
+}
+
+.search-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 28px;
+    min-width: 115px;
+    background-color: #ff7043;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #ed5c30;
+    transform: translateY(-2px);
+}
+
+
+/* Search Bar Responsive Design */
+
+@media (max-width: 500px) {
+
+    .food-search {
+        gap: 8px;
+    }
+
+    .search-button {
+        min-width: 85px;
+        padding: 0 16px;
+    }
+
+    .search-input-wrapper {
+        padding: 0 10px;
+    }
+}
+
+
+/* =====================================
+   19. SHOPPING CART
+===================================== */
+
+/* Cart Item */
+
+.cart-item {
+    padding: 15px 0 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dce1e8;
+    background: transparent;
+}
+
+.cart-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Food Details */
+
+.cart-item h5 {
+    color: #202938;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.cart-item p {
+    color: #788394;
+    font-size: 15px;
+}
+
+/* Item Price */
+
+.cart-item .food-price {
+    color: #ff7043;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* Quantity Buttons */
+
+.cart-item button {
+    min-width: 35px;
+}
+
+.cart-item .btn-outline-secondary {
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.cart-item .btn-outline-secondary:hover {
+    background-color: #ff7043;
+    border-color: #ff7043;
+    color: white;
+}
+
+/* Remove Button */
+
+.cart-item .btn-danger {
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Cart Summary */
+
+.cart-summary {
+    padding: 10px 0;
+    background: transparent;
+}
+
+.cart-summary h4 {
+    color: #202938;
+    font-size: 24px;
+}
+
+.cart-summary hr {
+    border-color: #dce1e8;
+    margin: 18px 0;
+}
+
+.cart-summary strong {
+    font-size: 17px;
+}
+
+.cart-summary .food-price {
+    color: #ff7043;
+    font-weight: 800;
+}
+
+/* Empty Cart */
+
+.cart-empty {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+
+/* =====================================
+   20. CART RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 767px) {
+
+    .cart-item {
+        padding-bottom: 20px;
+    }
+
+    .cart-item img {
+        height: 200px;
+        margin-bottom: 20px;
+    }
+
+    .cart-item .text-md-end {
+        text-align: left !important;
+        margin-top: 20px;
+    }
+
+    .cart-summary {
+        margin-top: 20px;
+    }
+
+}
+
+
+/* =====================================
+   21. REVIEW FORM DESIGN
+===================================== */
+
+.review-form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 20px 0;
+}
+
+.review-form-card {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 45px 50px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
+}
+
+.review-form-card h1 {
+    color: #202938;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.review-subtitle {
+    color: #788394;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.review-subtitle strong {
+    color: #ff7043;
+}
+
+.review-input-group {
+    margin-bottom: 28px;
+}
+
+.review-input-group label {
+    display: block;
+    color: #303b4b;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.review-input-group textarea {
+    display: block;
+    width: 100%;
+    min-height: 170px;
+    padding: 16px;
+    border: 1px solid #dce1e8;
+    border-radius: 10px;
+    background: #fafbfc;
+    color: #303b4b;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.review-input-group textarea:focus {
+    border-color: #ff7043;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.12);
+}
+
+.review-input-group textarea::placeholder {
+    color: #9aa2ad;
+}
+
+.review-input-group small {
+    display: block;
+    color: #929baa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.review-form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.review-submit-btn,
+.review-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.review-submit-btn {
+    background: #ff7043;
+    color: #ffffff;
+    border: 1px solid #ff7043;
+}
+
+.review-submit-btn:hover {
+    background: #ed5c32;
+    border-color: #ed5c32;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.review-cancel-btn {
+    background: #f1f3f6;
+    color: #536071;
+    border: 1px solid #e1e5eb;
+}
+
+.review-cancel-btn:hover {
+    background: #e3e7ed;
+    color: #202938;
+}
+
+
+/* Review form responsive design */
+
+@media (max-width: 576px) {
+
+    .review-form-card {
+        padding: 30px 22px;
+    }
+
+    .review-form-card h1 {
+        font-size: 25px;
+    }
+
+    .review-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .review-submit-btn,
+    .review-cancel-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   22. ADMIN EMPTY REVIEWS DESIGN
+===================================== */
+
+.no-reviews-container {
+    max-width: 850px;
+    min-height: 250px;
+    margin: 45px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.no-reviews-content {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.no-reviews-content i {
+    display: none;
+}
+
+.no-reviews-content h2 {
+    color: #202938;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+}
+
+@media (max-width: 576px) {
+
+    .no-reviews-container {
+        min-height: 200px;
+        margin: 30px auto;
+    }
+
+    .no-reviews-content h2 {
+        font-size: 18px;
+    }
+
+}
+

@@ -22,7 +22,10 @@ from django.conf import settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include("foodmenu.urls")),
-    path('accounts/',include("accounts.urls"))
+    path('accounts/',include("accounts.urls")),
+    path('orders/',include("orders.urls")),
+    path('payment/',include("payment.urls")),
+    path('review/',include("review.urls")),
 ]
 
 

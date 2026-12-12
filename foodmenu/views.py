@@ -1,5 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from accounts.decorators import superuser_required
+from accounts.decorators import login_required
 
 
 # Create your views here.
@@ -35,12 +36,21 @@ def add_food(request):
         'categories': categories
     })
 
+
+@login_required(login_url='login')
 def food_list(request):
     foods = Food.objects.all()
     categories = Category.objects.all()
 
+    # Search filter
+    search_query = request.GET.get('q', '')
+
+    if search_query:
+        foods = foods.filter(name__icontains=search_query)
+
     # Category filter
     category = request.GET.get('category')
+
     if category:
         foods = foods.filter(category_id=category)
 
@@ -59,12 +69,14 @@ def food_list(request):
 
     if availability == 'available':
         foods = foods.filter(is_available=True)
+
     elif availability == 'unavailable':
         foods = foods.filter(is_available=False)
 
     return render(request, "foodList.html", {
         "foods": foods,
         "categories": categories,
+        "search_query": search_query,
         "selected_category": category or '',
         "min_price": min_price or '',
         "max_price": max_price or '',
@@ -108,4 +120,15 @@ def delete_food(request, food_id):
         food.delete()
 
     return redirect("food_list")
-    
+
+@login_required(login_url="login")
+def food_detail(request,food_id):
+    food = Food.objects.get(id=food_id)
+
+    return render(request, 'foodDetails.html', {
+        'food': food
+    })
+
+
+
+  

@@ -1,0 +1,67 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Review | FoodMenu{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="review-form-wrapper">
+
+        <div class="review-form-card">
+
+            <h1>Add Your Review</h1>
+
+            <p class="review-subtitle">
+                How was your experience with
+                <strong>{{ food.name }}</strong> ?
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="review-input-group">
+
+                    <label for="description">
+                        Share Your Experience
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Tell us what you loved about this food..."
+                        rows="6"
+                        required
+                    ></textarea>
+
+                    <small>
+                        Your feedback helps others discover great food!
+                    </small>
+
+                </div>
+
+                <div class="review-form-actions">
+
+                    <button type="submit" class="review-submit-btn">
+                        <i class="bi bi-send-fill"></i>
+                        Submit Review
+                    </button>
+
+                    <a href="{% url 'food_reviews' %}"
+                       class="review-cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

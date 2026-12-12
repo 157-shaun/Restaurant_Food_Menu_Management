@@ -16,6 +16,9 @@
 
                 <form method="GET" action="{% url 'food_list' %}">
 
+                    <!-- Preserve Search -->
+                    <input type="hidden" name="q" value="{{ search_query }}">
+
                     <!-- Category Filter -->
                     <h5>Category</h5>
 
@@ -144,11 +147,45 @@
         </div>
 
 
-        <!-- Food Cards -->
+        <!-- Food Menu -->
         <div class="col-lg-9">
 
             <h2 class="fw-bold mb-4">Our Food Menu</h2>
 
+            <!-- Food Search Bar -->
+            <form
+                method="GET"
+                action="{% url 'food_list' %}"
+                class="food-search mb-4"
+            >
+
+                <!-- Preserve Existing Filters -->
+                <input type="hidden" name="category" value="{{ selected_category }}">
+                <input type="hidden" name="min_price" value="{{ min_price }}">
+                <input type="hidden" name="max_price" value="{{ max_price }}">
+                <input type="hidden" name="availability" value="{{ availability }}">
+
+                <div class="search-input-wrapper">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="Search your favourite food..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+                <button type="submit" class="search-button">
+                    Search
+                </button>
+
+            </form>
+
+
+            <!-- Food Cards -->
             <div class="row g-4">
 
                 {% for food in foods %}
@@ -158,28 +195,42 @@
                     <div class="card h-100 shadow-sm border-0">
 
                         <!-- Food Image -->
-                        {% if food.image %}
+                        <a
+                            href="{% url 'food_detail' food.id %}"
+                            class="text-decoration-none"
+                        >
 
-                            <img
-                                src="{{ food.image.url }}"
-                                class="card-img-top food-card-image"
-                                alt="{{ food.name }}"
-                            >
+                            {% if food.image %}
 
-                        {% else %}
+                                <img
+                                    src="{{ food.image.url }}"
+                                    class="card-img-top food-card-image"
+                                    alt="{{ food.name }}"
+                                >
 
-                            <div class="no-image">
-                                No Image Available
-                            </div>
+                            {% else %}
 
-                        {% endif %}
+                                <div class="no-image">
+                                    No Image Available
+                                </div>
+
+                            {% endif %}
+
+                        </a>
 
 
                         <!-- Food Details -->
                         <div class="card-body d-flex flex-column">
 
                             <h5 class="card-title fw-bold">
-                                {{ food.name }}
+
+                                <a
+                                    href="{% url 'food_detail' food.id %}"
+                                    class="text-decoration-none text-dark"
+                                >
+                                    {{ food.name }}
+                                </a>
+
                             </h5>
 
                             <p class="text-muted mb-2">
@@ -254,7 +305,7 @@
                 <div class="col-12">
 
                     <div class="alert alert-info text-center">
-                        No food items match your filters.
+                        No food items match your search or filters.
                     </div>
 
                 </div>
@@ -278,15 +329,12 @@
 
     function toggleRadio(radio) {
 
-        // If the radio button is already selected,
-        // clicking it again will deselect it.
+        // Deselect if already selected
         if (radio.dataset.wasChecked === "true") {
-
             radio.checked = false;
-
         }
 
-        // Update the selection status
+        // Update selection status
         document.querySelectorAll(
             `input[name="${radio.name}"]`
         ).forEach(item => {

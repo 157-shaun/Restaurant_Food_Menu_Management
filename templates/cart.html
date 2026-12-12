@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cart | FoodMenu{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">My Shopping Cart</h2>
+
+    {% if cart_items %}
+
+        <div class="row g-5">
+
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+
+                {% for item in cart_items %}
+
+                <div class="cart-item mb-4 pb-4">
+
+                    <div class="row align-items-center">
+
+                        <!-- Food Image -->
+                        <div class="col-md-3">
+
+                            {% if item.food.image %}
+                                <img
+                                    src="{{ item.food.image.url }}"
+                                    class="img-fluid rounded"
+                                    alt="{{ item.food.name }}"
+                                >
+                            {% else %}
+                                <div class="no-image">
+                                    No Image
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Food Details -->
+                        <div class="col-md-4">
+
+                            <h5 class="fw-bold">
+                                {{ item.food.name }}
+                            </h5>
+
+                            <p class="text-muted mb-3">
+                                ₹{{ item.food.price }} each
+                            </p>
+
+                            <!-- Quantity Controls -->
+                            <div class="d-flex align-items-center gap-2">
+
+                                <!-- Decrease -->
+                                <form method="POST" action="{% url 'cart' %}">
+                                    {% csrf_token %}
+
+                                    <input type="hidden" name="food_id"
+                                           value="{{ item.food.id }}">
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="decrease"
+                                        class="btn btn-outline-secondary btn-sm">
+                                        −
+                                    </button>
+                                </form>
+
+                                <span class="fw-bold">
+                                    {{ item.quantity }}
+                                </span>
+
+                                <!-- Increase -->
+                                <form method="POST" action="{% url 'cart' %}">
+                                    {% csrf_token %}
+
+                                    <input type="hidden" name="food_id"
+                                           value="{{ item.food.id }}">
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="increase"
+                                        class="btn btn-outline-secondary btn-sm">
+                                        +
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Price and Remove -->
+                        <div class="col-md-5 text-md-end">
+
+                            <h5 class="food-price fw-bold">
+                                ₹{{ item.total|floatformat:2 }}
+                            </h5>
+
+                            <form method="POST" action="{% url 'cart' %}">
+                                {% csrf_token %}
+
+                                <input type="hidden" name="food_id"
+                                       value="{{ item.food.id }}">
+
+                                <button
+                                    type="submit"
+                                    name="action"
+                                    value="remove"
+                                    class="btn btn-danger btn-sm mt-2">
+                                    <i class="bi bi-trash"></i> Remove
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="col-lg-4">
+
+                <div class="cart-summary">
+
+                    <h4 class="fw-bold mb-3">Cart Summary</h4>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>Total:</strong>
+
+                        <strong class="food-price">
+                            ₹{{ grand_total|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                    <a href="{% url 'checkout' %}"
+                       class="btn btn-primary w-100 mt-4">
+                        Proceed to Checkout
+                    </a>
+
+                    <a href="{% url 'food_list' %}"
+                       class="btn btn-outline-secondary w-100 mt-2">
+                        Continue Shopping
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+
+            <h4>Your cart is empty!</h4>
+
+            <p class="text-muted">
+                Add some delicious food to your cart.
+            </p>
+
+            <a href="{% url 'food_list' %}" class="btn btn-primary">
+                Explore Food Menu
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
