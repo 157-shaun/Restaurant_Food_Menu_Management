@@ -1,6 +1,7 @@
 from django.urls import path,include
 from orders import views
-from orders.order_api import AddToCartView,ViewCartView,UpdateCartItemView,RemoveCartItemView,CheckoutView,OrderHistoryView
+from orders.order_api import(AddToCartView,ViewCartView,UpdateCartItemView,
+RemoveCartItemView,CheckoutView,OrderHistoryView,DownloadInvoiceView,DeleteOrderView)
 
 urlpatterns = [
     path('add-to-cart/<int:food_id>/', views.add_to_cart, name='add_to_cart'),
@@ -15,4 +16,8 @@ urlpatterns = [
     path('cart/remove/<int:item_id>/',RemoveCartItemView.as_view(),name='remove_cart_item'),
     path('checkout/', CheckoutView.as_view(), name='api_checkout'),
     path('history/', OrderHistoryView.as_view(), name='order_history'),
+    path(
+    'delete/<int:order_id>/', DeleteOrderView.as_view(),name='delete_order'),
+    path('invoice/<int:order_id>/',DownloadInvoiceView.as_view(),name='download_invoice'
+),
 ]

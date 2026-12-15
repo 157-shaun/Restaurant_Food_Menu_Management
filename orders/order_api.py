@@ -13,6 +13,20 @@ from orders.serializers import CartSerializer,CheckoutSerializer,OrderSerializer
 from foodmenu.models import Food
 
 
+from io import BytesIO
+from django.http import HttpResponse
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+)
+from xml.sax.saxutils import escape
+
+
+
+
 class AddToCartView(APIView):
 
     permission_classes = [IsAuthenticated]
@@ -233,3 +247,207 @@ class OrderHistoryView(APIView):
         serializer = OrderSerializer(orders, many=True)
 
         return Response(serializer.data, status=status.HTTP_200_OK)
+    
+class DeleteOrderView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, order_id):
+        order = get_object_or_404(
+            Order,
+            id=order_id,
+            user=request.user
+        )
+
+        order.delete()
+
+        return Response(
+            {"message": "Order deleted successfully!"},
+            status=status.HTTP_200_OK
+        )
+    
+    
+
+class DownloadInvoiceView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, order_id):
+
+        # Get only the order belonging to the logged-in user
+        order = get_object_or_404(
+            Order,
+            id=order_id,
+            user=request.user
+        )
+
+        # Create PDF in memory
+        buffer = BytesIO()
+
+        pdf = SimpleDocTemplate(
+            buffer,
+            pagesize=A4,
+            rightMargin=20 * mm,
+            leftMargin=20 * mm,
+            topMargin=20 * mm,
+            bottomMargin=20 * mm
+        )
+
+        styles = getSampleStyleSheet()
+
+        title_style = ParagraphStyle(
+            'InvoiceTitle',
+            parent=styles['Title'],
+            fontSize=24,
+            textColor=colors.HexColor('#ff7043'),
+            spaceAfter=15
+        )
+
+        heading_style = ParagraphStyle(
+            'SectionHeading',
+            parent=styles['Heading2'],
+            fontSize=13,
+            spaceBefore=12,
+            spaceAfter=8
+        )
+
+        normal_style = styles['Normal']
+
+        elements = []
+
+        # Invoice heading
+        elements.append(
+            Paragraph("FoodMenu", title_style)
+        )
+
+        elements.append(
+            Paragraph("INVOICE", styles['Heading2'])
+        )
+
+        elements.append(Spacer(1, 10))
+
+        # Invoice information
+        invoice_details = [
+            ["Invoice Number:", order.invoice_number],
+            ["Order Date:", order.order_date.strftime("%d-%m-%Y %I:%M %p")],
+            ["Payment Method:", escape(order.payment_method)],
+        ]
+
+        invoice_table = Table(
+            invoice_details,
+            colWidths=[120, 350]
+        )
+
+        invoice_table.setStyle(TableStyle([
+            ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+        ]))
+
+        elements.append(invoice_table)
+        elements.append(Spacer(1, 15))
+
+        # Customer details
+        elements.append(
+            Paragraph("Customer Details", heading_style)
+        )
+
+        customer_details = [
+            ["Name:", escape(order.full_name)],
+            ["Phone:", escape(order.phone)],
+            [
+                "Address:",
+                Paragraph(
+                    escape(
+                        f"{order.address}, {order.city}, PIN: {order.pincode}"
+                    ),
+                    normal_style
+                )
+            ],
+        ]
+
+        customer_table = Table(
+            customer_details,
+            colWidths=[120, 350]
+        )
+
+        customer_table.setStyle(TableStyle([
+            ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+            ('FONTSIZE', (0, 0), (-1, -1), 10),
+            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+        ]))
+
+        elements.append(customer_table)
+        elements.append(Spacer(1, 15))
+
+        # Ordered food items
+        elements.append(
+            Paragraph("Order Details", heading_style)
+        )
+
+        data = [
+            ["Food Item", "Quantity", "Price", "Total"]
+        ]
+
+        order_items = order.orderitem_set.all()
+
+        for item in order_items:
+            item_total = item.price * item.quantity
+
+            data.append([
+                Paragraph(escape(item.food_name), normal_style),
+                str(item.quantity),
+                f"Rs. {item.price:.2f}",
+                f"Rs. {item_total:.2f}",
+            ])
+
+        items_table = Table(
+            data,
+            colWidths=[220, 65, 85, 100],
+            repeatRows=1
+        )
+
+        items_table.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#ff7043')),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+            ('FONTSIZE', (0, 0), (-1, -1), 9),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+            ('ALIGN', (1, 1), (-1, -1), 'CENTER'),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+            ('TOPPADDING', (0, 0), (-1, -1), 10),
+        ]))
+
+        elements.append(items_table)
+        elements.append(Spacer(1, 20))
+
+        # Footer
+        elements.append(
+            Paragraph(
+                "Thank you for ordering with FoodMenu",
+                ParagraphStyle(
+                    'Footer',
+                    parent=normal_style,
+                    alignment=1,
+                    textColor=colors.grey
+                )
+            )
+        )
+
+        # Generate PDF
+        pdf.build(elements)
+
+        buffer.seek(0)
+
+        response = HttpResponse(
+            buffer.getvalue(),
+            content_type='application/pdf'
+        )
+
+        response['Content-Disposition'] = (
+            f'attachment; filename="invoice-{order.invoice_number}.pdf"'
+        )
+
+        buffer.close()
+
+        return response
