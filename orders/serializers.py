@@ -1,11 +1,17 @@
 
 from rest_framework import serializers
-from orders.models import Cart, CartItem
+from orders.models import Cart, CartItem, Order, OrderItem
 
 
 class CartItemSerializer(serializers.ModelSerializer):
+
     food_name = serializers.CharField(
         source='food.name',
+        read_only=True
+    )
+
+    image = serializers.ImageField(
+        source='food.image',
         read_only=True
     )
 
@@ -24,6 +30,7 @@ class CartItemSerializer(serializers.ModelSerializer):
             'id',
             'food',
             'food_name',
+            'image',
             'price',
             'quantity',
             'total'
@@ -34,6 +41,7 @@ class CartItemSerializer(serializers.ModelSerializer):
 
 
 class CartSerializer(serializers.ModelSerializer):
+
     items = CartItemSerializer(many=True, read_only=True)
 
     grand_total = serializers.SerializerMethodField()
@@ -48,6 +56,7 @@ class CartSerializer(serializers.ModelSerializer):
             for item in obj.items.select_related('food').all()
         )
 
+
 class CheckoutSerializer(serializers.Serializer):
 
     full_name = serializers.CharField(max_length=100)
@@ -61,11 +70,10 @@ class CheckoutSerializer(serializers.Serializer):
         required=False,
         default='Online Payment'
     )
-    
-from orders.models import Order, OrderItem
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = OrderItem
         fields = [
@@ -78,6 +86,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 
 class OrderSerializer(serializers.ModelSerializer):
+
     items = OrderItemSerializer(
         source='orderitem_set',
         many=True,
