@@ -4,59 +4,53 @@ from foodmenu.models import Food,Category
 from foodmenu.serializers import FoodSerializer,CategorySerializer
 from django.shortcuts import get_object_or_404
 from rest_framework import status
+from rest_framework.permissions import BasePermission, SAFE_METHODS
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import PermissionDenied
 
 
-@api_view(['GET'])
-def category_list_api(request):
-    categories = Category.objects.all()
-    serializer = CategorySerializer(categories, many=True)
-    return Response(serializer.data)
+from rest_framework import viewsets
+from foodmenu.models import Food, Category
+from foodmenu.serializers import FoodSerializer, CategorySerializer
 
-@api_view(['GET'])
-def food_list_api(request):
-    foods = Food.objects.all()
-    serializer = FoodSerializer(foods, many=True)
-    return Response(serializer.data)
 
-@api_view(['GET'])
-def food_detail_api(request, food_id):
-    food = get_object_or_404(Food, id=food_id)
-    serializer = FoodSerializer(food)
-    return Response(serializer.data)
 
-@api_view(['POST'])
-def add_food_api(request):
-    serializer = FoodSerializer(data=request.data)
-   
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data, status=201)
+class IsAdminOrReadOnly(BasePermission):
 
-    return Response(serializer.errors, status=400)
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return True
 
-@api_view(['PATCH'])
-def update_food_api(request, food_id):
-    food = get_object_or_404(Food, id=food_id)
+        return (
+            request.user
+            and request.user.is_authenticated
+            and request.user.is_superuser
+        )
 
-    serializer = FoodSerializer(
-        food,
-        data=request.data,
-        partial=True
+class FoodViewSet(viewsets.ModelViewSet):
+    queryset = Food.objects.all()
+    serializer_class = FoodSerializer
+    permission_classes = [IsAdminOrReadOnly]
+
+    @action(
+        detail=True,
+        methods=['get'],
+        permission_classes=[IsAuthenticated],
+        url_path='detail'
     )
+    def food_detail(self, request, pk=None):
 
-    if serializer.is_valid():
-        serializer.save()
+        if request.user.is_superuser:
+            raise PermissionDenied("Admins cannot access food details.")
+
+        food = self.get_object()
+        serializer = self.get_serializer(food)
+
         return Response(serializer.data)
 
-    return Response(serializer.errors, status=400)
 
-@api_view(['DELETE'])
-def delete_food_api(request, food_id):
-    food = get_object_or_404(Food, id=food_id)
-
-    food.delete()
-
-    return Response(
-        {"message": "Food deleted successfully"},
-        status=200
-    )
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+    permission_classes = [IsAdminOrReadOnly]

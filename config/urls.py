@@ -18,6 +18,8 @@ from django.contrib import admin
 from django.urls import path,include
 from django.conf.urls.static import static 
 from django.conf import settings
+from rest_framework_simplejwt.views import TokenRefreshView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -26,6 +28,8 @@ urlpatterns = [
     path('orders/',include("orders.urls")),
     path('payment/',include("payment.urls")),
     path('review/',include("review.urls")),
+    
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
 
 
