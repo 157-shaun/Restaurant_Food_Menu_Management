@@ -60,7 +60,15 @@ class CartSerializer(serializers.ModelSerializer):
 class CheckoutSerializer(serializers.Serializer):
 
     full_name = serializers.CharField(max_length=100)
-    phone = serializers.CharField(max_length=15)
+
+    phone = serializers.RegexField(
+        regex=r'^[0-9]{10}$',
+        max_length=10,
+        error_messages={
+            'invalid': 'Phone number must contain exactly 10 digits.'
+        }
+    )
+
     address = serializers.CharField()
     city = serializers.CharField(max_length=100)
     pincode = serializers.CharField(max_length=10)
@@ -87,6 +95,11 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 class OrderSerializer(serializers.ModelSerializer):
 
+    username = serializers.CharField(
+        source='user.username',
+        read_only=True
+    )
+
     items = OrderItemSerializer(
         source='orderitem_set',
         many=True,
@@ -97,6 +110,7 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             'id',
+            'username',
             'invoice_number',
             'full_name',
             'phone',
@@ -105,6 +119,7 @@ class OrderSerializer(serializers.ModelSerializer):
             'pincode',
             'grand_total',
             'payment_method',
+            'status',
             'order_date',
             'items'
         ]

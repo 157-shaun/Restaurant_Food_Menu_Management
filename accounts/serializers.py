@@ -1,6 +1,8 @@
 
 from rest_framework import serializers
 from django.contrib.auth.models import User
+from django.contrib.auth import authenticate
+from .models import UserProfile
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -10,6 +12,15 @@ class RegisterSerializer(serializers.ModelSerializer):
         required=True
     )
 
+    phone = serializers.RegexField(
+        regex=r'^[0-9]{10}$',
+        max_length=10,
+        write_only=True,
+        error_messages={
+            'invalid': 'Phone number must contain exactly 10 digits.'
+        }
+    )
+
     class Meta:
         model = User
         fields = [
@@ -17,7 +28,8 @@ class RegisterSerializer(serializers.ModelSerializer):
             "username",
             "email",
             "password",
-            "confirm_password"
+            "confirm_password",
+            "phone"
         ]
 
         extra_kwargs = {
@@ -33,22 +45,31 @@ class RegisterSerializer(serializers.ModelSerializer):
 
         return data
 
+    # Check existing username
     def validate_username(self, value):
-        if User.objects.filter(username=value).exists():
+        if User.objects.filter(username__iexact=value).exists():
             raise serializers.ValidationError(
-                "Username already exists."
+                "Username already exists. Please choose another username."
             )
+
         return value
 
+    # Validate email format and check existing email
     def validate_email(self, value):
-        if User.objects.filter(email=value).exists():
-            raise serializers.ValidationError(
-                "Email already exists."
-            )
-        return value
+        email = value.strip()
 
+        if User.objects.filter(email__iexact=email).exists():
+            raise serializers.ValidationError(
+                "Email already exists. Please use another email."
+            )
+
+        return email
+
+    # Create user and profile
     def create(self, validated_data):
+
         validated_data.pop("confirm_password")
+        phone = validated_data.pop("phone")
 
         user = User.objects.create_user(
             username=validated_data["username"],
@@ -56,10 +77,12 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validated_data["password"]
         )
 
+        UserProfile.objects.create(
+            user=user,
+            phone=phone
+        )
+
         return user
-
-
-from django.contrib.auth import authenticate
 
 
 class LoginSerializer(serializers.Serializer):

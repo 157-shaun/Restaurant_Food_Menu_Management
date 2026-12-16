@@ -7,6 +7,11 @@ from django.contrib.auth.models import User
 from foodmenu.models import Food
 
 
+from django.db import models
+from django.contrib.auth.models import User
+from foodmenu.models import Food
+
+
 class Review(models.Model):
 
     user = models.ForeignKey(
@@ -18,6 +23,8 @@ class Review(models.Model):
         Food,
         on_delete=models.CASCADE,
     )
+
+    rating = models.PositiveSmallIntegerField(default=5)
 
     description = models.TextField()
 
