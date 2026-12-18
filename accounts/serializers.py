@@ -12,6 +12,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         required=True
     )
 
+    email = serializers.EmailField(
+        required=True,
+        error_messages={
+            "invalid": "Invalid email format."
+        }
+    )
+
     phone = serializers.RegexField(
         regex=r'^[0-9]{10}$',
         max_length=10,
@@ -33,8 +40,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         ]
 
         extra_kwargs = {
-            "password": {"write_only": True},
-            "email": {"required": True}
+            "password": {"write_only": True}
         }
 
     def validate(self, data):
@@ -58,12 +64,47 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate_email(self, value):
         email = value.strip()
 
+        if any(char.isupper() for char in email):
+            raise serializers.ValidationError(
+                "Invalid email format."
+            )
+
         if User.objects.filter(email__iexact=email).exists():
             raise serializers.ValidationError(
                 "Email already exists. Please use another email."
             )
 
         return email
+
+    # Validate password conditions
+    def validate_password(self, value):
+
+        if len(value) < 8:
+            raise serializers.ValidationError(
+                "Password must contain at least 8 characters."
+            )
+
+        if not any(char.isupper() for char in value):
+            raise serializers.ValidationError(
+                "Password must contain at least one uppercase letter."
+            )
+
+        if not any(char.islower() for char in value):
+            raise serializers.ValidationError(
+                "Password must contain at least one lowercase letter."
+            )
+
+        if not any(char.isdigit() for char in value):
+            raise serializers.ValidationError(
+                "Password must contain at least one number."
+            )
+
+        if not any(not char.isalnum() for char in value):
+            raise serializers.ValidationError(
+                "Password must contain at least one special character."
+            )
+
+        return value
 
     # Create user and profile
     def create(self, validated_data):

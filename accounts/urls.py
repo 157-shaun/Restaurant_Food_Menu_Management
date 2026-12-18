@@ -13,4 +13,6 @@ urlpatterns = [
 
     path('api/profile/', account_api.ProfileAPI.as_view(), name='api_profile'),
     path('api/delete-account/',account_api.DeleteAccountAPI.as_view(),name='delete_account'),
+    path('api/users/', account_api.AdminUsersAPI.as_view(), name='admin_users'),
+    path('api/users/delete/<int:user_id>/', account_api.AdminDeleteUserAPI.as_view(), name='admin_delete_user'),
 ]

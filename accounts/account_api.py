@@ -7,6 +7,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from .models import UserProfile
 from rest_framework import serializers
 from rest_framework.permissions import IsAuthenticated 
+from django.shortcuts import get_object_or_404
 
 from .serializers import RegisterSerializer, LoginSerializer
 
@@ -154,3 +155,63 @@ class DeleteAccountAPI(APIView):
             {"message": "Account deleted successfully!"},
             status=status.HTTP_200_OK
         )
+
+
+
+# Admin: View all registered users
+class AdminUsersAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        if not request.user.is_superuser:
+            return Response(
+                {"error": "Only admins can access registered users."},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        users = User.objects.filter(
+            is_superuser=False
+        ).order_by("id")
+
+        user_list = []
+
+        for user in users:
+            profile = UserProfile.objects.filter(user=user).first()
+
+            user_list.append({
+                "id": user.id,
+                "username": user.username,
+                "email": user.email,
+                "phone": profile.phone if profile else ""
+            })
+
+        return Response(user_list, status=status.HTTP_200_OK)
+
+
+# Admin: Delete a registered user
+class AdminDeleteUserAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, user_id):
+
+        if not request.user.is_superuser:
+            return Response(
+                {"error": "Only admins can delete users."},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        user = get_object_or_404(
+            User,
+            id=user_id,
+            is_superuser=False
+        )
+
+        username = user.username
+        user.delete()
+
+        return Response({
+            "message": f"User {username} deleted successfully!"
+        }, status=status.HTTP_200_OK)
